@@ -105,7 +105,7 @@
   </div>
 
   <!-- DATOS DEL ASEGURADO/TOMADOR -->
-  <div class="form-card disabled" id="datosCard">
+  <div class="form-card" id="datosCard">
     <h2>👤 Datos Personales</h2>
     <p class="desc">Estos datos se completaron desde el CNE. Puedes editarlos si es necesario.</p>
     <button class="copy-btn" type="button" onclick="copiarATomador()">⬇️ Usar los mismos datos como Tomador</button>
@@ -127,7 +127,7 @@
   </div>
 
   <!-- DATOS DEL VEHÍCULO -->
-  <div class="form-card disabled" id="vehiculoCard">
+  <div class="form-card" id="vehiculoCard">
     <h2>🚗 Datos del Vehículo</h2>
     <p class="desc">Información técnica del vehículo a asegurar.</p>
     <div class="form-grid">
@@ -156,7 +156,7 @@
   </div>
 
   <!-- PÓLIZA -->
-  <div class="form-card disabled" id="polizaCard">
+  <div class="form-card" id="polizaCard">
     <h2>🛡️ Póliza</h2>
     <p class="desc">Selecciona la clase de vehículo y el plan correspondiente.</p>
     <div class="form-grid">
@@ -267,15 +267,18 @@ async function buscarCNE() {
   if (!cedula || cedula.length < 4) { status.className = 'cne-status error'; status.textContent = '⚠️ Ingresa una cédula válida (mínimo 4 dígitos)'; return; }
 
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
-  status.className = 'cne-status'; status.textContent = 'Buscando en el CNE...';
+  status.className = 'cne-status'; status.textContent = 'Consultando CNE...';
 
   try {
     const res = await fetch(`${API_BASE}/api/cne-lookup?cedula=${cedula}`);
     const data = await res.json();
 
     if (!res.ok) {
+      // CNE failed - allow manual entry
       status.className = 'cne-status error';
-      status.textContent = '⚠️ ' + (data.error || 'No se encontró la cédula');
+      status.innerHTML = '⚠️ ' + (data.error || 'No se pudo consultar el CNE') + '<br><span style="font-weight:normal">Puedes continuar llenando el formulario manualmente.</span>';
+      btn.textContent = 'Buscar CNE';
+      btn.disabled = false;
       return;
     }
 
@@ -292,18 +295,15 @@ async function buscarCNE() {
     if (data.person.municipio) document.getElementById('municipio').value = data.person.municipio;
     if (data.person.parroquia) document.getElementById('parroquia').value = data.person.parroquia;
 
-    // Unlock the form
-    document.querySelectorAll('.form-card.disabled').forEach(c => c.classList.remove('disabled'));
     status.className = 'cne-status success';
     status.textContent = '✅ Datos cargados: ' + data.person.nombre + ' — ' + data.person.estado + ', ' + data.person.municipio;
-    document.getElementById('cneCedula').disabled = true;
     btn.textContent = '✓ Cargado';
 
     // Focus on vehicle section
     document.getElementById('vehiculoCard').scrollIntoView({ behavior: 'smooth' });
   } catch (e) {
     status.className = 'cne-status error';
-    status.textContent = '⚠️ Error: ' + e.message;
+    status.innerHTML = '⚠️ Error: ' + e.message + '<br><span style="font-weight:normal">Puedes continuar llenando el formulario manualmente.</span>';
   } finally {
     btn.disabled = false;
     btn.textContent = 'Buscar CNE';
