@@ -4,36 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seguros Líder — Cotización de Seguro de Responsabilidad Civil</title>
-  <meta name="description" content="Cotiza tu seguro de responsabilidad civil vehicular en minutos. Formulario digital con verificación QR.">
+  <meta name="description" content="Cotiza tu seguro de responsabilidad civil vehicular. Auto-completado con CNE.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #0a0f1e;
-      --surface: #111827;
-      --surface2: #1e293b;
-      --border: #1e293b;
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --radius: 12px;
-    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: #ffffff;
+      color: #000000;
       line-height: 1.6;
       min-height: 100vh;
     }
     /* Header */
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(10,15,30,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      border-bottom: 2px solid #000;
       padding: 0 1.5rem;
       height: 64px;
       display: flex; align-items: center; justify-content: space-between;
@@ -41,209 +26,145 @@
     .logo { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.1rem; }
     .logo-icon {
       width: 36px; height: 36px;
-      background: var(--primary); border-radius: 8px;
+      background: #000; border-radius: 8px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
+      color: #fff; font-size: 1.2rem;
     }
-    nav a { color: var(--text-muted); text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; transition: color 0.2s; }
-    nav a:hover { color: var(--text); }
+    nav a { color: #000; text-decoration: none; margin-left: 1.5rem; font-size: 0.9rem; border-bottom: 1px solid transparent; transition: border 0.2s; }
+    nav a:hover { border-bottom-color: #000; }
     /* Hero */
     .hero {
       text-align: center;
-      padding: 4rem 1.5rem 3rem;
-      background: radial-gradient(ellipse at top, rgba(16,185,129,0.1), transparent 60%);
+      padding: 3rem 1.5rem 2rem;
+      background: #fff;
+      border-bottom: 1px solid #000;
     }
-    .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
-    .hero h1 span { color: var(--primary); }
-    .hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+    .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.8rem; }
+    .hero p { color: #333; max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
     .badge {
       display: inline-block;
-      background: rgba(16,185,129,0.1);
-      color: var(--primary);
-      border: 1px solid rgba(16,185,129,0.3);
+      background: #000;
+      color: #fff;
       padding: 0.3rem 1rem;
       border-radius: 999px;
       font-size: 0.8rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
     }
     /* Form */
-    .form-container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-    }
+    .form-container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
     .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 0;
+      padding: 1.5rem;
       margin-bottom: 1.5rem;
     }
     .form-card h2 {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .form-card h2 .icon { color: var(--primary); }
-    .form-card .desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-    .field { margin-bottom: 1rem; }
-    .field label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 1.15rem;
       margin-bottom: 0.4rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      border-bottom: 1px solid #000;
+      padding-bottom: 0.5rem;
     }
-    .field label .req { color: var(--primary); }
+    .form-card .desc { color: #333; font-size: 0.85rem; margin-bottom: 1.2rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 0.8rem; }
+    .field label {
+      display: block; font-size: 0.78rem; color: #000;
+      margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;
+    }
+    .field label .req { color: #000; font-weight: 800; }
     .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 0.6rem 0.8rem;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 0.95rem;
-      transition: border-color 0.2s;
+      width: 100%; padding: 0.55rem 0.7rem;
+      background: #fff; border: 1px solid #000; border-radius: 0;
+      color: #000; font-size: 0.92rem; transition: border 0.2s;
     }
     .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--primary);
+      outline: none; border-color: #000; border-width: 2px; box-shadow: 0 0 0 1px #000;
     }
-    .field input::placeholder { color: var(--text-dim); }
-    .field-error { color: var(--red); font-size: 0.75rem; margin-top: 0.3rem; display: none; }
-    .field.error input, .field.error select { border-color: var(--red); }
+    .field input::placeholder { color: #999; }
+    .field-error { color: #000; font-size: 0.72rem; margin-top: 0.2rem; display: none; font-weight: 600; }
+    .field.error input, .field.error select { border-color: #000; border-width: 2px; background: #f0f0f0; }
     .field.error .field-error { display: block; }
+    .field.cne-loading input { background: #f5f5f5; }
+    .cne-btn {
+      background: #000; color: #fff; border: none;
+      padding: 0.5rem 1rem; font-size: 0.82rem; cursor: pointer;
+      border-radius: 0; margin-top: 0.3rem; transition: opacity 0.2s;
+    }
+    .cne-btn:hover { opacity: 0.8; }
+    .cne-btn:disabled { opacity: 0.4; cursor: wait; }
+    .cne-status { font-size: 0.78rem; color: #333; margin-top: 0.3rem; }
     /* Toggle */
-    .toggle-row {
-      display: flex; gap: 1rem; margin-bottom: 1rem;
-    }
+    .toggle-row { display: flex; gap: 0.8rem; margin-bottom: 0.8rem; }
     .toggle-item {
-      flex: 1;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.8rem;
-      display: flex; align-items: center; gap: 0.5rem;
-      cursor: pointer;
-      transition: border-color 0.2s;
+      flex: 1; background: #fff; border: 1px solid #000;
+      padding: 0.6rem; display: flex; align-items: center; gap: 0.4rem; cursor: pointer; transition: background 0.2s;
     }
-    .toggle-item:hover { border-color: var(--primary); }
+    .toggle-item:hover { background: #f5f5f5; }
     .toggle-item input { width: auto; }
-    .toggle-item label { cursor: pointer; font-size: 0.9rem; color: var(--text); }
+    .toggle-item label { cursor: pointer; font-size: 0.85rem; color: #000; }
     /* Copy button */
     .copy-btn {
-      background: rgba(16,185,129,0.1);
-      color: var(--primary);
-      border: 1px solid rgba(16,185,129,0.3);
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
-      transition: all 0.2s;
+      background: #fff; color: #000; border: 1px solid #000;
+      padding: 0.4rem 0.8rem; border-radius: 0; cursor: pointer;
+      font-size: 0.82rem; margin-bottom: 0.8rem; transition: background 0.2s;
     }
-    .copy-btn:hover { background: rgba(16,185,129,0.2); }
+    .copy-btn:hover { background: #000; color: #fff; }
     /* File upload */
     .file-upload {
-      border: 2px dashed var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.2s;
+      border: 2px dashed #000; border-radius: 0;
+      padding: 1rem; text-align: center; cursor: pointer; transition: background 0.2s;
     }
-    .file-upload:hover { border-color: var(--primary); }
-    .file-upload .file-label { color: var(--text-muted); font-size: 0.9rem; }
-    .file-upload .file-name { color: var(--primary); font-size: 0.85rem; margin-top: 0.3rem; }
+    .file-upload:hover { background: #f5f5f5; }
+    .file-upload .file-label { color: #333; font-size: 0.85rem; }
+    .file-upload .file-name { color: #000; font-size: 0.82rem; margin-top: 0.2rem; font-weight: 600; }
     /* Price summary */
     .price-summary {
-      background: rgba(16,185,129,0.05);
-      border: 1px solid rgba(16,185,129,0.2);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-top: 1rem;
-      display: none;
+      background: #fff; border: 2px solid #000;
+      padding: 1rem; margin-top: 0.8rem; display: none;
     }
     .price-summary.show { display: block; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
-    .price-row .currency { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; }
-    .price-row .amount { font-size: 1.5rem; font-weight: 700; }
-    .price-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; }
     @media (max-width: 640px) { .price-grid { grid-template-columns: 1fr; } }
+    .price-row .currency { color: #333; font-size: 0.75rem; text-transform: uppercase; }
+    .price-row .amount { font-size: 1.3rem; font-weight: 800; }
     /* Submit */
-    .submit-section { text-align: center; margin-top: 2rem; }
+    .submit-section { text-align: center; margin-top: 1.5rem; }
     .btn-primary {
-      background: var(--primary);
-      color: #000;
-      border: none;
-      padding: 1rem 3rem;
-      border-radius: var(--radius);
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
+      background: #000; color: #fff; border: 2px solid #000;
+      padding: 0.9rem 2.5rem; font-size: 1rem; font-weight: 700; cursor: pointer;
+      border-radius: 0; transition: all 0.2s;
     }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary:hover { background: #fff; color: #000; }
+    .btn-primary:disabled { opacity: 0.5; cursor: wait; }
     /* Success */
     .success-overlay {
       position: fixed; inset: 0; z-index: 200;
-      background: rgba(0,0,0,0.8);
-      display: none;
+      background: rgba(0,0,0,0.7); display: none;
       align-items: center; justify-content: center;
     }
     .success-overlay.show { display: flex; }
     .success-card {
-      background: var(--surface);
-      border: 1px solid rgba(16,185,129,0.3);
-      border-radius: var(--radius);
-      padding: 3rem;
-      text-align: center;
-      max-width: 450px;
-      width: 90%;
+      background: #fff; border: 2px solid #000; border-radius: 0;
+      padding: 2.5rem; text-align: center; max-width: 420px; width: 90%;
     }
-    .success-icon {
-      width: 64px; height: 64px;
-      background: rgba(16,185,129,0.15);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.5rem;
-      font-size: 2rem;
-    }
+    .success-icon { font-size: 2.5rem; margin-bottom: 1rem; }
     .success-code {
-      font-family: monospace;
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--primary);
-      background: rgba(16,185,129,0.1);
-      padding: 0.5rem 2rem;
-      border-radius: 8px;
-      display: inline-block;
-      margin: 1rem 0;
+      font-family: monospace; font-size: 1.8rem; font-weight: 800;
+      background: #000; color: #fff; padding: 0.4rem 1.5rem;
+      display: inline-block; margin: 0.8rem 0;
     }
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.85rem;
+      border-top: 2px solid #000; padding: 1.5rem; text-align: center;
+      color: #333; font-size: 0.82rem; background: #fff;
     }
-    /* Loading */
+    /* Spinner */
     .spinner {
-      display: inline-block;
-      width: 20px; height: 20px;
-      border: 3px solid rgba(255,255,255,0.2);
-      border-top-color: #000;
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
+      display: inline-block; width: 16px; height: 16px;
+      border: 2px solid #fff; border-top-color: transparent;
+      border-radius: 50%; animation: spin 0.6s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
@@ -258,21 +179,20 @@
   <nav>
     <a href="#cotizar">Cotizar</a>
     <a href="#verificar">Verificar</a>
-    <a href="https://github.com/bboymak3/app-seguros-landing" target="_blank">GitHub</a>
   </nav>
 </header>
 
 <section class="hero">
   <div class="badge">✓ Cotización instantánea</div>
-  <h1>Cotización de Seguro de<br><span>Responsabilidad Civil</span></h1>
-  <p>Completa el formulario y recibe tu cotización al instante. Adjunta tus documentos y gestiona todo digitalmente.</p>
+  <h1>Cotización de Seguro de<br>Responsabilidad Civil</h1>
+  <p>Completa el formulario y recibe tu cotización al instante. Auto-completado con datos del CNE.</p>
 </section>
 
 <div class="form-container" id="cotizar">
 
   <!-- DATOS DEL VEHÍCULO -->
   <div class="form-card">
-    <h2><span class="icon">🚗</span> Datos del Vehículo</h2>
+    <h2>🚗 Datos del Vehículo</h2>
     <p class="desc">Información técnica del vehículo a asegurar.</p>
     <div class="form-grid">
       <div class="field">
@@ -309,7 +229,7 @@
         </select>
       </div>
     </div>
-    <div class="toggle-row" style="margin-top:1rem">
+    <div class="toggle-row" style="margin-top:0.8rem">
       <div class="toggle-item">
         <input type="checkbox" id="trailer">
         <label for="trailer">¿Posee Trailer?</label>
@@ -341,7 +261,7 @@
         <input type="text" id="color" placeholder="Blanco">
       </div>
     </div>
-    <div class="form-grid" style="margin-top:1rem">
+    <div class="form-grid" style="margin-top:0.8rem">
       <div class="field">
         <label>Título de Propiedad</label>
         <div class="file-upload" onclick="document.getElementById('tituloFile').click()">
@@ -363,53 +283,61 @@
 
   <!-- ASEGURADO -->
   <div class="form-card">
-    <h2><span class="icon">👤</span> Asegurado</h2>
-    <p class="desc">Datos de la persona asegurada.</p>
-    <div class="field">
-      <label>Documento de Identificación</label>
-      <input type="text" id="asegCedula" placeholder="V-12345678">
-    </div>
+    <h2>👤 Asegurado</h2>
+    <p class="desc">Datos de la persona asegurada. Ingresa la cédula y presiona "Buscar CNE" para auto-completar.</p>
     <div class="form-grid">
+      <div class="field">
+        <label>Documento de Identificación</label>
+        <input type="text" id="asegCedula" placeholder="12345678 (solo números)">
+        <button class="cne-btn" type="button" onclick="lookupCNE('aseg')" id="asegCneBtn">🔍 Buscar en CNE</button>
+        <div class="cne-status" id="asegCneStatus"></div>
+      </div>
       <div class="field">
         <label>Nombre(s) <span class="req">*</span></label>
         <input type="text" id="asegNombre" placeholder="Juan" required>
         <div class="field-error">Campo requerido</div>
       </div>
+    </div>
+    <div class="form-grid">
       <div class="field">
         <label>Apellido(s)</label>
         <input type="text" id="asegApellido" placeholder="Pérez">
       </div>
-    </div>
-    <div class="field">
-      <label>Correo Electrónico</label>
-      <input type="email" id="asegEmail" placeholder="correo@ejemplo.com">
+      <div class="field">
+        <label>Correo Electrónico</label>
+        <input type="email" id="asegEmail" placeholder="correo@ejemplo.com">
+      </div>
     </div>
   </div>
 
   <!-- TOMADOR -->
   <div class="form-card">
-    <h2><span class="icon">📋</span> Tomador</h2>
+    <h2>📋 Tomador</h2>
     <p class="desc">Si el tomador es el mismo asegurado, haz clic en este botón.</p>
     <button class="copy-btn" type="button" onclick="copyAseguradoToTomador()">
       ⬇️ Copiar datos del asegurado al tomador
     </button>
-    <div class="field">
-      <label>Documento de Identificación</label>
-      <input type="text" id="tomCedula" placeholder="V-12345678">
-    </div>
     <div class="form-grid">
+      <div class="field">
+        <label>Documento de Identificación</label>
+        <input type="text" id="tomCedula" placeholder="12345678 (solo números)">
+        <button class="cne-btn" type="button" onclick="lookupCNE('tom')" id="tomCneBtn">🔍 Buscar en CNE</button>
+        <div class="cne-status" id="tomCneStatus"></div>
+      </div>
       <div class="field">
         <label>Nombre(s)</label>
         <input type="text" id="tomNombre" placeholder="Juan">
       </div>
+    </div>
+    <div class="form-grid">
       <div class="field">
         <label>Apellido(s)</label>
         <input type="text" id="tomApellido" placeholder="Pérez">
       </div>
-    </div>
-    <div class="field">
-      <label>Correo Electrónico</label>
-      <input type="email" id="tomEmail" placeholder="correo@ejemplo.com">
+      <div class="field">
+        <label>Correo Electrónico</label>
+        <input type="email" id="tomEmail" placeholder="correo@ejemplo.com">
+      </div>
     </div>
     <div class="form-grid">
       <div class="field">
@@ -448,15 +376,11 @@
       </div>
       <div class="field">
         <label>Municipio</label>
-        <select id="tomMunicipio">
-          <option value="">- Seleccionar Municipio -</option>
-        </select>
+        <input type="text" id="tomMunicipio" placeholder="- Seleccionar Municipio - (o escribir manualmente)">
       </div>
       <div class="field">
         <label>Parroquia</label>
-        <select id="tomParroquia">
-          <option value="">- Seleccionar Parroquia -</option>
-        </select>
+        <input type="text" id="tomParroquia" placeholder="- Seleccionar Parroquia - (o escribir manualmente)">
       </div>
     </div>
     <div class="field">
@@ -467,7 +391,7 @@
 
   <!-- PÓLIZA -->
   <div class="form-card">
-    <h2><span class="icon">🛡️</span> Póliza</h2>
+    <h2>🛡️ Póliza</h2>
     <p class="desc">Selecciona la clase de vehículo y el plan correspondiente. Los precios se cargan automáticamente.</p>
     <div class="form-grid">
       <div class="field">
@@ -485,20 +409,18 @@
         <div class="field-error">Selecciona un plan</div>
       </div>
     </div>
-
-    <!-- Price summary -->
     <div class="price-summary" id="priceSummary">
-      <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--primary)">💰 Cotización</h3>
+      <h3 style="font-size:0.95rem;margin-bottom:0.8rem;border-bottom:1px solid #000;padding-bottom:0.3rem">💰 Cotización</h3>
       <div class="price-grid">
-        <div>
+        <div class="price-row">
           <div class="currency">EUR</div>
           <div class="amount" id="priceEur">—</div>
         </div>
-        <div>
+        <div class="price-row">
           <div class="currency">USD</div>
           <div class="amount" id="priceUsd">—</div>
         </div>
-        <div>
+        <div class="price-row">
           <div class="currency">Bs</div>
           <div class="amount" id="priceBs">—</div>
         </div>
@@ -510,7 +432,7 @@
     <button class="btn-primary" id="submitBtn" type="button" onclick="submitForm()">
       Enviar Cotización
     </button>
-    <p style="margin-top:1rem;color:var(--text-dim);font-size:0.85rem">
+    <p style="margin-top:0.8rem;color:#666;font-size:0.82rem">
       Al enviar, recibirás un código de verificación para consultar el estado de tu solicitud.
     </p>
   </div>
@@ -520,10 +442,10 @@
 <div class="success-overlay" id="successOverlay">
   <div class="success-card">
     <div class="success-icon">✅</div>
-    <h2 style="margin-bottom:0.5rem">¡Cotización Enviada!</h2>
-    <p style="color:var(--text-muted)">Tu código de verificación:</p>
+    <h2 style="margin-bottom:0.4rem">¡Cotización Enviada!</h2>
+    <p style="color:#333">Tu código de verificación:</p>
     <div class="success-code" id="successCode">------</div>
-    <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem">
+    <p style="color:#333;font-size:0.85rem;margin-bottom:1.2rem">
       Guarda este código para consultar el estado de tu solicitud.
     </p>
     <a href="#" id="verifyLink" class="btn-primary" style="display:inline-block;text-decoration:none">
@@ -533,40 +455,34 @@
 </div>
 
 <!-- Verificar -->
-<section id="verificar" style="max-width:600px;margin:0 auto;padding:2rem 1.5rem 4rem">
+<section id="verificar" style="max-width:600px;margin:0 auto;padding:1.5rem 1.5rem 3rem">
   <div class="form-card">
-    <h2><span class="icon">🔍</span> Verificar Cotización</h2>
+    <h2>🔍 Verificar Cotización</h2>
     <p class="desc">Ingresa tu código de verificación o cédula para consultar el estado.</p>
     <div class="field">
       <label>Código o Cédula</label>
-      <input type="text" id="lookupQuery" placeholder="123456 o V-12345678">
+      <input type="text" id="lookupQuery" placeholder="123456 o 12345678">
     </div>
     <button class="btn-primary" style="width:100%" onclick="lookupPolicy()">Consultar</button>
-    <div id="lookupResult" style="margin-top:1rem"></div>
+    <div id="lookupResult" style="margin-top:0.8rem"></div>
   </div>
 </section>
 
 <footer>
-  © 2025 Seguros Líder — Cotización de Seguros de Responsabilidad Civil<br>
-  Powered by <a href="https://appseguros.estilosgrado33.workers.dev" style="color:var(--primary)">appseguros API</a>
+  © 2025 Seguros Líder — Cotización de Seguros de Responsabilidad Civil
 </footer>
 
 <script>
-// === CONFIG ===
 const API_BASE = 'https://appseguros.estilosgrado33.workers.dev';
-
-// Estados de Venezuela
 const ESTADOS = [
   'Distrito Capital','Amazonas','Anzoátegui','Apure','Aragua','Barinas',
   'Bolívar','Carabobo','Cojedes','Delta Amacuro','Falcón','Guárico',
   'Lara','Mérida','Miranda','Monagas','Nueva Esparta','Portuguesa',
   'Sucre','Táchira','Trujillo','Vargas','Yaracuy','Zulia'
 ];
-
 let vehicleClasses = [];
 let availablePlans = [];
 
-// === INIT ===
 document.addEventListener('DOMContentLoaded', async () => {
   // Load estados
   const estadoSelect = document.getElementById('tomEstado');
@@ -579,6 +495,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Load vehicle classes from API
   try {
     const res = await fetch(`${API_BASE}/api/vehicle-classes`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     vehicleClasses = data.vehicleClasses || [];
     const classSelect = document.getElementById('vehicleClassId');
@@ -632,6 +549,76 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 });
 
+// === CNE Lookup ===
+async function lookupCNE(prefix) {
+  const cedulaEl = document.getElementById(prefix + 'Cedula');
+  const btn = document.getElementById(prefix + 'CneBtn');
+  const statusEl = document.getElementById(prefix + 'CneStatus');
+  const cedula = cedulaEl.value.trim().replace(/\D/g, '');
+
+  if (!cedula || cedula.length < 4) {
+    statusEl.textContent = '⚠️ Ingresa una cédula válida (solo números)';
+    statusEl.style.color = '#000';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Buscando...';
+  statusEl.textContent = '';
+  cedulaEl.closest('.field').classList.add('cne-loading');
+
+  try {
+    const res = await fetch(`${API_BASE}/api/cne-lookup?cedula=${cedula}`);
+    const data = await res.json();
+
+    if (!res.ok) {
+      statusEl.textContent = '⚠️ ' + (data.error || 'No encontrado');
+      statusEl.style.color = '#000';
+      return;
+    }
+
+    // Auto-fill fields
+    if (data.person.nombre) {
+      const nameParts = data.person.nombre.trim().split(/\s+/);
+      document.getElementById(prefix + 'Nombre').value = nameParts[0] || '';
+      document.getElementById(prefix + 'Apellido').value = nameParts.slice(1).join(' ') || '';
+    }
+    if (data.person.estado) {
+      const estadoSelect = document.getElementById('tomEstado');
+      // Try to match estado
+      const matchingEstado = ESTADOS.find(e =>
+        e.toUpperCase().includes(data.person.estado.toUpperCase()) ||
+        data.person.estado.toUpperCase().includes(e.toUpperCase())
+      );
+      if (matchingEstado) {
+        estadoSelect.value = matchingEstado;
+      } else {
+        // Add as option if not found
+        const opt = document.createElement('option');
+        opt.value = data.person.estado; opt.textContent = data.person.estado + ' (CNE)';
+        estadoSelect.appendChild(opt);
+        estadoSelect.value = data.person.estado;
+      }
+    }
+    if (data.person.municipio) {
+      document.getElementById('tomMunicipio').value = data.person.municipio;
+    }
+    if (data.person.parroquia) {
+      document.getElementById('tomParroquia').value = data.person.parroquia;
+    }
+
+    statusEl.textContent = '✅ Datos cargados desde el CNE';
+    statusEl.style.color = '#000';
+  } catch (e) {
+    statusEl.textContent = '⚠️ Error: ' + e.message;
+    statusEl.style.color = '#000';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔍 Buscar en CNE';
+    cedulaEl.closest('.field').classList.remove('cne-loading');
+  }
+}
+
 // === Copy asegurado to tomador ===
 function copyAseguradoToTomador() {
   document.getElementById('tomCedula').value = document.getElementById('asegCedula').value;
@@ -642,7 +629,6 @@ function copyAseguradoToTomador() {
 
 // === Submit form ===
 async function submitForm() {
-  // Validate required fields
   const required = ['placa', 'marca', 'modelo', 'asegNombre', 'vehicleClassId', 'planId'];
   let valid = true;
   required.forEach(id => {
@@ -657,19 +643,16 @@ async function submitForm() {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> Enviando...';
 
-  // Build payload
   const payload = {
     nombre: document.getElementById('asegNombre').value,
     apellido: document.getElementById('asegApellido').value || '',
     cedula: document.getElementById('asegCedula').value || document.getElementById('placa').value,
     telefono: document.getElementById('tomTelefono').value || '',
     email: document.getElementById('asegEmail').value || '',
-    // Asegurado
     asegNombre: document.getElementById('asegNombre').value,
     asegApellido: document.getElementById('asegApellido').value,
     asegCedula: document.getElementById('asegCedula').value,
     asegEmail: document.getElementById('asegEmail').value,
-    // Tomador
     tomNombre: document.getElementById('tomNombre').value,
     tomApellido: document.getElementById('tomApellido').value,
     tomCedula: document.getElementById('tomCedula').value,
@@ -682,7 +665,6 @@ async function submitForm() {
     tomMunicipio: document.getElementById('tomMunicipio').value,
     tomParroquia: document.getElementById('tomParroquia').value,
     tomDireccion: document.getElementById('tomDireccion').value,
-    // Vehicle
     placa: document.getElementById('placa').value,
     marca: document.getElementById('marca').value,
     modelo: document.getElementById('modelo').value,
@@ -696,13 +678,11 @@ async function submitForm() {
     color: document.getElementById('color').value,
     poseeTrailer: document.getElementById('trailer').checked ? 'Sí' : 'No',
     placaExtranjera: document.getElementById('placaExtranjera').checked ? 'Sí' : 'No',
-    // Policy
     vehicleClassId: document.getElementById('vehicleClassId').value,
     planId: document.getElementById('planId').value,
     actor: 'public',
   };
 
-  // Add plan info
   const plan = availablePlans.find(p => p.id === payload.planId);
   if (plan) {
     payload.plan = plan.name;
@@ -721,24 +701,19 @@ async function submitForm() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Error');
 
-    // Upload documents if any
     const tituloFile = document.getElementById('tituloFile').files[0];
     const cedulaFile = document.getElementById('cedulaFile').files[0];
-
     if (tituloFile) {
       const fd = new FormData();
-      fd.append('file', tituloFile);
-      fd.append('tipo', 'TITULO');
+      fd.append('file', tituloFile); fd.append('tipo', 'TITULO');
       await fetch(`${API_BASE}/api/policies/${data.policy.id}/documents`, { method: 'POST', body: fd });
     }
     if (cedulaFile) {
       const fd = new FormData();
-      fd.append('file', cedulaFile);
-      fd.append('tipo', 'CEDULA');
+      fd.append('file', cedulaFile); fd.append('tipo', 'CEDULA');
       await fetch(`${API_BASE}/api/policies/${data.policy.id}/documents`, { method: 'POST', body: fd });
     }
 
-    // Show success
     document.getElementById('successCode').textContent = data.policy.verifyCode;
     document.getElementById('verifyLink').href = `${API_BASE}/?v=${data.policy.verifyCode}`;
     document.getElementById('successOverlay').classList.add('show');
@@ -755,23 +730,23 @@ async function lookupPolicy() {
   const q = document.getElementById('lookupQuery').value.trim();
   if (!q) return;
   const result = document.getElementById('lookupResult');
-  result.innerHTML = '<p style="color:var(--text-muted)">Buscando...</p>';
+  result.innerHTML = '<p style="color:#333">Buscando...</p>';
   try {
     const res = await fetch(`${API_BASE}/api/policies/lookup?q=${encodeURIComponent(q)}`);
     const data = await res.json();
     if (data.results && data.results.length > 0) {
       result.innerHTML = data.results.map(r => `
-        <div style="background:var(--surface2);padding:1rem;border-radius:8px;margin-bottom:0.5rem">
+        <div style="background:#fff;border:1px solid #000;padding:0.8rem;margin-bottom:0.4rem">
           <strong>${r.nombre} ${r.apellido || ''}</strong><br>
-          <span style="color:var(--text-muted)">Código: ${r.verifyCode} · Estado: ${r.status}</span><br>
-          <a href="${API_BASE}/?v=${r.verifyCode}" style="color:var(--primary);font-size:0.85rem">Ver certificado →</a>
+          <span style="color:#333">Código: ${r.verifyCode} · Estado: ${r.status}</span><br>
+          <a href="${API_BASE}/?v=${r.verifyCode}" style="color:#000;font-size:0.82rem;border-bottom:1px solid #000">Ver certificado →</a>
         </div>
       `).join('');
     } else {
-      result.innerHTML = '<p style="color:var(--text-muted)">No se encontraron resultados.</p>';
+      result.innerHTML = '<p style="color:#333">No se encontraron resultados.</p>';
     }
   } catch (e) {
-    result.innerHTML = `<p style="color:var(--red)">Error: ${e.message}</p>`;
+    result.innerHTML = `<p style="color:#000">Error: ${e.message}</p>`;
   }
 }
 </script>
