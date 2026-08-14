@@ -282,11 +282,12 @@ async function buscarCNE() {
       return;
     }
 
-    // Auto-fill ALL fields
-    if (data.person.nombre) {
-      const parts = data.person.nombre.trim().split(/\s+/);
-      document.getElementById('nombre').value = parts[0] || '';
-      document.getElementById('apellido').value = parts.slice(1).join(' ') || '';
+    // Auto-fill ALL fields from CNE data
+    if (data.person.nombres) {
+      document.getElementById('nombre').value = data.person.nombres.replace(/\s*-\s*$/, '').trim();
+    }
+    if (data.person.primerApellido || data.person.segundoApellido) {
+      document.getElementById('apellido').value = [data.person.primerApellido, data.person.segundoApellido].filter(Boolean).join(' ');
     }
     if (data.person.estado) {
       const match = ESTADOS.find(e => e.toUpperCase().includes(data.person.estado.toUpperCase()) || data.person.estado.toUpperCase().includes(e.toUpperCase()));
@@ -295,8 +296,9 @@ async function buscarCNE() {
     if (data.person.municipio) document.getElementById('municipio').value = data.person.municipio;
     if (data.person.parroquia) document.getElementById('parroquia').value = data.person.parroquia;
 
+    const fullName = [data.person.nombres, data.person.primerApellido, data.person.segundoApellido].filter(Boolean).join(' ').replace(/\s*-\s*$/, '').trim();
     status.className = 'cne-status success';
-    status.textContent = '✅ Datos cargados: ' + data.person.nombre + ' — ' + data.person.estado + ', ' + data.person.municipio;
+    status.textContent = '✅ Datos cargados: ' + fullName + (data.person.estado ? ' — ' + data.person.estado : '') + (data.person.municipio ? ', ' + data.person.municipio : '');
     btn.textContent = '✓ Cargado';
 
     // Focus on vehicle section
