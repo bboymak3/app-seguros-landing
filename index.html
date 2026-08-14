@@ -360,7 +360,7 @@ async function submitForm() {
     if (cf) { const fd = new FormData(); fd.append('file', cf); fd.append('tipo', 'CEDULA'); await fetch(`${API_BASE}/api/policies/${data.policy.id}/documents`, { method: 'POST', body: fd }); }
 
     document.getElementById('successCode').textContent = data.policy.verifyCode;
-    document.getElementById('verifyLink').href = `${API_BASE}/?v=${data.policy.verifyCode}`;
+    document.getElementById('verifyLink').href = `https://app-seguro-activo.pages.dev/?v=${data.policy.verifyCode}`;
     document.getElementById('successOverlay').classList.add('show');
   } catch (e) { alert('Error: ' + e.message); } finally { btn.disabled = false; btn.innerHTML = 'Enviar Cotización'; }
 }
@@ -372,7 +372,7 @@ async function lookupPolicy() {
     const res = await fetch(`${API_BASE}/api/policies/lookup?q=${encodeURIComponent(q)}`);
     const data = await res.json();
     if (data.results && data.results.length > 0) {
-      r.innerHTML = data.results.map(x => `<div style="background:#fff;border:1px solid #000;padding:0.8rem;margin-bottom:0.4rem"><strong>${x.nombre} ${x.apellido||''}</strong><br><span style="color:#333">Código: ${x.verifyCode} · Estado: ${x.status}</span><br><a href="${API_BASE}/?v=${x.verifyCode}" style="color:#000;font-size:0.82rem;border-bottom:1px solid #000">Ver certificado →</a></div>`).join('');
+      r.innerHTML = data.results.map(x => `<div style="background:#fff;border:1px solid #000;padding:0.8rem;margin-bottom:0.4rem"><strong>${x.nombre} ${x.apellido||''}</strong><br><span style="color:#333">Código: ${x.verifyCode} · Estado: ${x.status}</span><br><a href="https://app-seguro-activo.pages.dev/?v=${x.verifyCode}" style="color:#000;font-size:0.82rem;border-bottom:1px solid #000">Ver certificado →</a></div>`).join('');
     } else { r.innerHTML = '<p style="color:#333">No se encontraron resultados.</p>'; }
   } catch (e) { r.innerHTML = `<p style="color:#000">Error: ${e.message}</p>`; }
 }
